@@ -1,0 +1,241 @@
+---
+const plans = [
+  {
+    name: 'Mały Pies',
+    subtitle: 'Do 10 kg',
+    badge: null,
+    color: '#8b5cf6',
+    bg: 'rgba(139,92,246,0.06)',
+    border: 'rgba(139,92,246,0.2)',
+    services: [
+      { name: 'Kąpiel + suszenie',        price: 'od 70 zł'  },
+      { name: 'Strzyżenie + kąpiel',       price: 'od 105 zł' },
+      { name: 'Stylizacja rasowa',          price: 'od 130 zł' },
+      { name: 'SPA (kąpiel + masaż)',       price: 'od 165 zł' },
+      { name: 'Trymowanie',                 price: 'od 115 zł' },
+      { name: 'Czyszczenie uszu',           price: '25 zł'     },
+    ],
+  },
+  {
+    name: 'Średni Pies',
+    subtitle: '10–25 kg',
+    badge: 'Najpopularniejszy',
+    color: '#db2777',
+    bg: 'rgba(219,39,119,0.07)',
+    border: 'rgba(219,39,119,0.3)',
+    services: [
+      { name: 'Kąpiel + suszenie',        price: 'od 105 zł' },
+      { name: 'Strzyżenie + kąpiel',       price: 'od 150 zł' },
+      { name: 'Stylizacja rasowa',          price: 'od 185 zł' },
+      { name: 'SPA (kąpiel + masaż)',       price: 'od 220 zł' },
+      { name: 'Trymowanie',                 price: 'od 165 zł' },
+      { name: 'Czyszczenie uszu',           price: '30 zł'     },
+    ],
+  },
+  {
+    name: 'Duży Pies',
+    subtitle: 'Powyżej 25 kg',
+    badge: null,
+    color: '#f59e0b',
+    bg: 'rgba(245,158,11,0.06)',
+    border: 'rgba(245,158,11,0.2)',
+    services: [
+      { name: 'Kąpiel + suszenie',        price: 'od 150 zł' },
+      { name: 'Strzyżenie + kąpiel',       price: 'od 210 zł' },
+      { name: 'Stylizacja rasowa',          price: 'od 255 zł' },
+      { name: 'SPA (kąpiel + masaż)',       price: 'od 300 zł' },
+      { name: 'Trymowanie',                 price: 'od 220 zł' },
+      { name: 'Czyszczenie uszu',           price: '35 zł'     },
+    ],
+  },
+];
+---
+
+<section id="cennik" class="section-padding relative overflow-hidden" aria-labelledby="pricing-heading">
+
+  <div class="blob absolute" style="width:450px;height:450px;top:-80px;right:-100px;background:rgba(219,39,119,0.07);animation-duration:17s" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+
+    <!-- Header -->
+    <div class="text-center section-header">
+      <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-4" style="background:rgba(219,39,119,0.09);color:#9d174d;border:1px solid rgba(219,39,119,0.2)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Cennik
+      </div>
+      <h2 class="reveal font-display text-fluid-h2 font-bold mb-4 delay-100" style="color:#1f1235" id="pricing-heading">
+        Przejrzyste <span class="gradient-text">ceny</span>
+      </h2>
+      <p class="reveal text-lg max-w-xl mx-auto delay-200" style="color:#6b4c6b">
+        Ostateczna cena zależy od stanu sierści i zachowania psa. Wycena indywidualna po konsultacji.
+      </p>
+    </div>
+
+    <!-- Pricing cards -->
+    <div class="pricing-grid">
+      {plans.map((plan, i) => (
+        <div
+          class={`reveal glass-card rounded-2xl overflow-hidden flex flex-col relative delay-${(i + 1) * 100} ${plan.badge ? 'ring-2' : ''}`}
+          style={plan.badge ? `ring-color:${plan.color};box-shadow:0 0 0 2px ${plan.color}` : ''}
+          role="article"
+          aria-label={`Cennik: ${plan.name}`}
+        >
+          <div class="pricing-card-accent" style={`--accent:${plan.color}`} aria-hidden="true"></div>
+          <!-- Card header -->
+          <div class="px-6 pt-6 pb-4 relative" style={`background:${plan.bg};border-bottom:1px solid ${plan.border}`}>
+            {plan.badge && (
+              <div
+                class="absolute top-4 right-4 text-xs font-bold px-3 py-1 rounded-full text-white"
+                style={`background:${plan.color}`}
+                aria-label={plan.badge}
+              >
+                {plan.badge}
+              </div>
+            )}
+            <div class="font-display text-2xl font-bold mb-1" style="color:#1f1235">{plan.name}</div>
+            <div class="text-sm font-medium" style={`color:${plan.color}`}>{plan.subtitle}</div>
+          </div>
+
+          <!-- Services list -->
+          <div class="px-6 py-5 flex-1">
+            <ul class="flex flex-col gap-3" role="list">
+              {plan.services.map(s => (
+                <li class="service-row flex items-center justify-between gap-2 py-1.5" style="border-bottom:1px solid rgba(0,0,0,0.05)">
+                  <span class="text-sm" style="color:#4b3454">{s.name}</span>
+                  <span class="service-price text-sm font-semibold whitespace-nowrap" style={`color:${plan.color}`}>{s.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Card footer CTA -->
+          <div class="px-6 pb-6">
+            <a
+              href="https://booksy.com/pl-pl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pricing-cta flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl font-semibold text-sm cursor-pointer"
+              style={`--cta-bg:${plan.bg};--cta-color:${plan.color};--cta-border:${plan.border};--cta-accent:${plan.color}`}
+              aria-label={`Zarezerwuj wizytę dla kategorii ${plan.name}`}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              Zarezerwuj
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Note -->
+    <p class="reveal text-center text-sm mt-8 delay-400" style="color:#9d174d">
+      * Podane ceny są orientacyjne. Ostateczna wycena po obejrzeniu pupila. Skontaktuj się z nami, aby uzyskać indywidualną wycenę.
+    </p>
+
+    <!-- ── Loyalty Program Banner ── -->
+    <div class="reveal mt-12 delay-500 loyalty-banner rounded-2xl p-px relative overflow-hidden" aria-label="Program lojalnościowy">
+      <!-- Animated gradient border -->
+      <div class="absolute inset-0 rounded-2xl loyalty-border-glow" aria-hidden="true"></div>
+
+      <div class="relative rounded-2xl overflow-hidden loyalty-inner px-6 py-8 md:px-10 md:py-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+
+        <!-- Decorative blurred orbs inside card -->
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full pointer-events-none" style="background:rgba(139,92,246,0.18);filter:blur(40px)" aria-hidden="true"></div>
+        <div class="absolute -bottom-8 -left-8 w-32 h-32 rounded-full pointer-events-none" style="background:rgba(219,39,119,0.14);filter:blur(32px)" aria-hidden="true"></div>
+
+        <!-- Icon -->
+        <div
+          class="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center relative z-10"
+          style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15)"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="url(#loyalty-icon-grad)" stroke-width="1.7" aria-hidden="true">
+            <defs>
+              <linearGradient id="loyalty-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+
+        <!-- Text -->
+        <div class="flex-1 relative z-10">
+          <div class="font-display font-bold text-2xl md:text-3xl mb-2 loyalty-title">
+            Program Lojalnościowy
+          </div>
+          <p class="text-sm md:text-base leading-relaxed loyalty-body">
+            Doceniam stałych klientów. Twoja <strong class="loyalty-accent">5. wizyta to 15% zniżki</strong>, a <strong class="loyalty-accent">10. wizyta to aż 25% taniej</strong>.
+          </p>
+        </div>
+
+        <!-- Milestones -->
+        <div class="flex gap-4 flex-shrink-0 relative z-10">
+          <div class="loyalty-milestone text-center px-5 py-4 rounded-xl">
+            <div class="font-display font-bold text-3xl loyalty-pct">15%</div>
+            <div class="text-xs mt-1 loyalty-milestone-label">5. wizyta</div>
+          </div>
+          <div class="loyalty-milestone text-center px-5 py-4 rounded-xl">
+            <div class="font-display font-bold text-3xl loyalty-pct">25%</div>
+            <div class="text-xs mt-1 loyalty-milestone-label">10. wizyta</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Loyalty banner gradient border shell */
+  .loyalty-banner {
+    background: linear-gradient(135deg, #8b5cf6, #db2777, #8b5cf6);
+    background-size: 200% auto;
+    animation: shimmer 6s linear infinite;
+  }
+
+  /* Glassmorphism inner card */
+  .loyalty-inner {
+    background: rgba(18, 8, 30, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .loyalty-title {
+    background: linear-gradient(135deg, #f9a8d4 0%, #c4b5fd 60%, #f9a8d4 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 6s linear infinite;
+  }
+
+  .loyalty-body { color: rgba(255,255,255,0.72); }
+
+  .loyalty-accent {
+    color: #f472b6;
+    -webkit-text-fill-color: #f472b6;
+    font-weight: 700;
+  }
+
+  .loyalty-milestone {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .loyalty-pct {
+    background: linear-gradient(135deg, #f472b6, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .loyalty-milestone-label { color: rgba(255,255,255,0.55); }
+</style>

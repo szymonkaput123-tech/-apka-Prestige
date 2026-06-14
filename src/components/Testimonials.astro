@@ -1,0 +1,126 @@
+---
+const reviews = [
+  {
+    name: 'Anna Kowalska',
+    dog: 'Właścicielka Biszka (Bichon Frise)',
+    rating: 5,
+    text: 'Jestem zachwycona! Mój Biszek wychodzi zawsze pięknie wystrzyżony i wyraźnie zadowolony. Panie podchodzą do psów z ogromną cierpliwością i miłością. Polecam z całego serca!',
+    avatar: 'AK',
+    color: '#db2777',
+  },
+  {
+    name: 'Marek Wiśniewski',
+    dog: 'Właściciel Cezara (Golden Retriever)',
+    rating: 5,
+    text: 'Profesjonalizm na najwyższym poziomie. Cezar jest zawsze zadbany, sierść lśniąca. Szczególnie polecam pakiet SPA – widać że pies jest zrelaksowany po zabiegu.',
+    avatar: 'MW',
+    color: '#8b5cf6',
+  },
+  {
+    name: 'Katarzyna Nowak',
+    dog: 'Właścicielka Tosi (Yorkshire Terrier)',
+    rating: 5,
+    text: 'Najlepszy salon groomerski w okolicy! Tosia była przez jakiś czas nerwowa w innych salonach, tutaj od razu się uspokoiła. Miłe panie, profesjonalne podejście, cudowny efekt.',
+    avatar: 'KN',
+    color: '#f59e0b',
+  },
+  {
+    name: 'Tomasz Jabłoński',
+    dog: 'Właściciel Maxa (Schnauzer Miniaturowy)',
+    rating: 5,
+    text: 'Rezerwacja przez Booksy super sprawna, zero czekania, efekt imponujący. Max wygląda jak ze showu! Ceny uczciwe, podejście indywidualne. Będziemy wracać regularnie.',
+    avatar: 'TJ',
+    color: '#db2777',
+  },
+  {
+    name: 'Monika Zielińska',
+    dog: 'Właścicielka Peppy (Pudel Miniaturowy)',
+    rating: 5,
+    text: 'Peppa jest stałą klientką od 2 lat. Zawsze wychodzi idealnie ostrzyżona i pachnąca. Polecam każdemu właścicielowi psa – to miejsce to prawdziwy skarb Dębicy!',
+    avatar: 'MZ',
+    color: '#8b5cf6',
+  },
+  {
+    name: 'Piotr Grabowski',
+    dog: 'Właściciel Rosi (Maltańczyk)',
+    rating: 5,
+    text: 'Bardzo miłe panie, widać że kochają zwierzęta. Rosa jest zawsze spokojnie obsługiwana, nigdy nie stresuje się wizytą. Rezultaty zawsze powyżej oczekiwań!',
+    avatar: 'PG',
+    color: '#f59e0b',
+  },
+];
+
+function starSVG() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+}
+---
+
+<section id="opinie" class="section-padding relative overflow-hidden" style="background:linear-gradient(160deg,#fdf2f8 0%,#fce7f3 40%,#fdf2f8 100%)" aria-labelledby="reviews-heading">
+
+  <div class="blob absolute" style="width:400px;height:400px;bottom:-60px;left:-100px;background:rgba(139,92,246,0.09);animation-duration:19s;animation-delay:-6s" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+
+    <!-- Header -->
+    <div class="text-center section-header">
+      <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-4" style="background:rgba(219,39,119,0.09);color:#9d174d;border:1px solid rgba(219,39,119,0.2)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        Opinie klientów
+      </div>
+      <h2 class="reveal font-display text-fluid-h2 font-bold mb-4 delay-100" style="color:#1f1235" id="reviews-heading">
+        Co mówią nasi <span class="gradient-text">klienci</span>
+      </h2>
+      <!-- Star summary -->
+      <div class="reveal flex items-center justify-center gap-2 delay-200" aria-label="Ocena 5 gwiazdek na podstawie 120 opinii">
+        <div class="flex gap-0.5" aria-hidden="true">
+          {[1,2,3,4,5].map(() => <Fragment set:html={starSVG()} />)}
+        </div>
+        <span class="font-bold text-lg" style="color:#1f1235">5.0</span>
+        <span class="text-sm" style="color:#9d174d">/ 120+ opinii</span>
+      </div>
+    </div>
+
+    <!-- Reviews grid -->
+    <div class="testimonials-grid">
+      {reviews.map((review, i) => (
+        <article
+          class={`reveal glass-card rounded-2xl p-6 flex flex-col gap-4 delay-${Math.min((i + 1) * 100, 500)}`}
+          aria-label={`Opinia od ${review.name}`}
+        >
+          <!-- Stars -->
+          <div class="flex gap-0.5" role="img" aria-label={`${review.rating} gwiazdek`}>
+            {Array.from({ length: review.rating }).map((_, si) => (
+              <span class="star-item" style={`--star-delay:${si * 0.07}s`}>
+                <Fragment set:html={starSVG()} />
+              </span>
+            ))}
+          </div>
+
+          <!-- Quote -->
+          <blockquote class="text-sm leading-relaxed flex-1" style="color:#4b3454">
+            <span aria-hidden="true" class="quote-mark text-2xl leading-none font-display" style={`color:${review.color}`}>"</span>
+            {review.text}
+            <span aria-hidden="true" class="text-2xl leading-none font-display" style={`color:${review.color}`}>"</span>
+          </blockquote>
+
+          <!-- Author -->
+          <footer class="flex items-center gap-3 pt-2" style="border-top:1px solid rgba(0,0,0,0.06)">
+            <div
+              class="avatar-ring w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0"
+              style={`background:${review.color};--ring-color:${review.color}`}
+              aria-hidden="true"
+            >
+              {review.avatar}
+            </div>
+            <div>
+              <div class="font-semibold text-sm" style="color:#1f1235">{review.name}</div>
+              <div class="text-xs" style="color:#9d174d">{review.dog}</div>
+            </div>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

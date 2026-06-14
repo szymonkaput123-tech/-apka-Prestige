@@ -1,0 +1,116 @@
+---
+---
+
+<section id="o-nas" class="section-padding relative overflow-hidden" aria-labelledby="about-heading">
+
+  <!-- Blob -->
+  <div class="blob absolute" style="width:500px;height:500px;bottom:-100px;left:-150px;background:rgba(236,72,153,0.09);animation-duration:15s;animation-delay:-4s" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Image side -->
+    <div class="reveal-left relative">
+      <div class="relative rounded-3xl overflow-hidden shadow-xl" style="box-shadow:0 25px 60px rgba(219,39,119,0.18)">
+        <img
+          src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=700&q=80&auto=format&fit=crop"
+          alt="Właścicielka salonu Łapka Prestige podczas pielęgnacji psa w Dębicy"
+          width="700"
+          height="600"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-64 sm:h-80 lg:h-[500px] object-cover"
+        />
+        <!-- Pink overlay tint -->
+        <div class="absolute inset-0" style="background:linear-gradient(135deg, rgba(219,39,119,0.1) 0%, transparent 60%)" aria-hidden="true"></div>
+      </div>
+
+      <!-- Floating certification badge -->
+      <div
+        class="glass-card absolute -bottom-6 -right-4 rounded-2xl px-6 py-4 text-center hidden lg:block"
+        style="animation:float 5s ease-in-out infinite"
+        aria-label="Certyfikowana groomerka"
+      >
+        <div class="font-display text-3xl font-bold" style="color:#db2777">✓</div>
+        <div class="text-sm font-medium" style="color:#6b4c6b">Certyfikowana</div>
+      </div>
+
+      <!-- Floating cert badge -->
+      <div
+        class="glass-card absolute -top-4 -left-4 rounded-2xl px-4 py-3 hidden lg:flex items-center gap-3"
+        style="animation:float 5s 1.5s ease-in-out infinite"
+        aria-label="Certyfikowany groomer"
+      >
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(139,92,246,0.12)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#8b5cf6" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm font-semibold" style="color:#1f1235">Certyfikowany</div>
+          <div class="text-xs" style="color:#9d174d">Groomer</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text side -->
+    <div class="reveal-right">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-5"
+        style="background:rgba(219,39,119,0.09);color:#9d174d;border:1px solid rgba(219,39,119,0.2)"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        O mnie
+      </div>
+
+      <h2 class="font-display text-fluid-h2 font-bold leading-tight mb-6" style="color:#1f1235" id="about-heading">
+        Pasja do zwierząt,<br/>
+        <span class="gradient-text">mistrzostwo w grooming</span>
+      </h2>
+
+      <p class="text-base md:text-lg leading-relaxed mb-5" style="color:#4b3454">
+        Łapka Prestige - Salon Groomerski to więcej niż salon — to miejsce, gdzie Twój pupil jest traktowany z troską
+        i miłością jak w domu. Działam w samym sercu Dębicy, a moja praca to moja pasja.
+      </p>
+
+      <p class="text-base md:text-lg leading-relaxed mb-8" style="color:#6b4c6b">
+        Posiadam certyfikaty zawodowe i regularnie uczestniczę w szkoleniach branżowych.
+        Korzystam wyłącznie z profesjonalnych, hipoalergicznych produktów, bezpiecznych dla każdej rasy.
+      </p>
+
+      <!-- Values list -->
+      <ul class="flex flex-col gap-4" role="list" aria-label="Moje wartości">
+        {[
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>`,
+            title: 'Miłość do zwierząt',
+            text: 'Każde zwierzę traktuję jak swoje własne — z cierpliwością i troską.',
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>`,
+            title: 'Bezpieczeństwo',
+            text: 'Stosuję wyłącznie atestowane, bezpieczne produkty pielęgnacyjne.',
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>`,
+            title: 'Profesjonalizm',
+            text: 'Jestem certyfikowaną groomerką z regularnie aktualizowanymi kwalifikacjami.',
+          },
+        ].map(v => (
+          <li class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(219,39,119,0.09)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#db2777" stroke-width="2" aria-hidden="true">
+                <Fragment set:html={v.icon} />
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold mb-0.5" style="color:#1f1235">{v.title}</div>
+              <div class="text-sm leading-relaxed" style="color:#6b4c6b">{v.text}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fdf2f8;
+  --color-brand-100: #fce7f3;
+  --color-brand-200: #fbcfe8;
+  --color-brand-300: #f9a8d4;
+  --color-brand-400: #f472b6;
+  --color-brand-500: #ec4899;
+  --color-brand-600: #db2777;
+  --color-brand-700: #be185d;
+  --color-brand-800: #9d174d;
+  --color-brand-900: #831843;
+
+  --color-accent-300: #c4b5fd;
+  --color-accent-400: #a78bfa;
+  --color-accent-500: #8b5cf6;
+  --color-accent-600: #7c3aed;
+
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Geist', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #fdf2f8;
+    color: #1f1235;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ─── Blob animations ─── */
+@keyframes blob-move {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: translate(0, 0) scale(1); }
+  25%       { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: translate(2%, 3%) scale(1.02); }
+  50%       { border-radius: 50% 50% 20% 80% / 40% 70% 30% 60%; transform: translate(-2%, 2%) scale(0.98); }
+  75%       { border-radius: 70% 30% 50% 50% / 30% 40% 60% 70%; transform: translate(1%, -2%) scale(1.01); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes paw-bounce {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50%       { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── Scroll-reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+
+/* ─── Glass card ─── */
+.glass-card {
+  background: rgba(255,255,255,0.80);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(236,72,153,0.18);
+  box-shadow: 0 8px 32px rgba(219,39,119,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1), box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 48px rgba(219,39,119,0.15), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #db2777 0%, #8b5cf6 50%, #db2777 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #db2777, #9d174d);
+  color: white;
+  padding: 0.9rem 2.25rem;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s cubic-bezier(.22,1,.36,1);
+  box-shadow: 0 4px 20px rgba(219,39,119,0.38);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(219,39,119,0.52);
+}
+.btn-primary:focus-visible {
+  outline: 3px solid #f472b6;
+  outline-offset: 3px;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: #db2777;
+  padding: 0.875rem 2.25rem;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 2px solid #db2777;
+  transition: all 0.25s cubic-bezier(.22,1,.36,1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-secondary:hover {
+  background: #db2777;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(219,39,119,0.32);
+}
+
+/* ─── Section ─── */
+.section-padding {
+  padding: 2.5rem 1rem;
+}
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 6rem 1.5rem;
+  }
+}
+
+/* ─── Blob bg ─── */
+.blob {
+  position: absolute;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  filter: blur(70px);
+  animation: blob-move 14s ease-in-out infinite;
+  will-change: transform, border-radius;
+  pointer-events: none;
+}
+
+/* ─── Nav link ─── */
+.nav-link {
+  color: #6b4c6b;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #db2777;
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.nav-link:hover { color: #db2777; }
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ─── Mobile menu ─── */
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+}
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* ─── Paw float ─── */
+.paw-float {
+  animation: float 4s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* ─── Pricing micro-interactions ─── */
+.pricing-card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+}
+.glass-card:hover .pricing-card-accent {
+  transform: scaleX(1);
+}
+
+.pricing-cta {
+  background: var(--cta-bg);
+  color: var(--cta-color);
+  border: 1.5px solid var(--cta-border);
+  transition: background 0.3s cubic-bezier(.22,1,.36,1), color 0.3s ease, transform 0.25s cubic-bezier(.22,1,.36,1);
+}
+.pricing-cta:hover,
+.pricing-cta:focus-visible {
+  background: var(--cta-accent);
+  color: white;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.service-price {
+  transition: transform 0.2s cubic-bezier(.22,1,.36,1);
+  display: inline-block;
+}
+.service-row:hover .service-price {
+  transform: translateX(3px);
+}
+
+/* ─── Testimonials micro-interactions ─── */
+.quote-mark {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+}
+.glass-card:hover .quote-mark {
+  transform: scale(1.2) translateY(-3px);
+}
+
+.avatar-ring {
+  transition: box-shadow 0.35s cubic-bezier(.22,1,.36,1), transform 0.35s cubic-bezier(.22,1,.36,1);
+}
+.glass-card:hover .avatar-ring {
+  box-shadow: 0 0 0 2px white, 0 0 0 5px var(--ring-color);
+  transform: scale(1.1);
+}
+
+.star-item {
+  display: inline-flex;
+  opacity: 0;
+  transform: scale(0.4) rotate(-10deg);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  transition-delay: var(--star-delay, 0s);
+}
+.reveal.visible .star-item {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* ─── Booking micro-interactions ─── */
+.feature-chip {
+  transition: background 0.25s ease, transform 0.25s cubic-bezier(.22,1,.36,1), border-color 0.25s ease;
+  border: 1px solid transparent;
+}
+.feature-chip:hover {
+  background: rgba(255,255,255,0.22) !important;
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+}
+
+.btn-booksy {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease;
+}
+.btn-booksy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(219,39,119,0.12) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.65s cubic-bezier(.22,1,.36,1);
+}
+.btn-booksy:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 56px rgba(0,0,0,0.32) !important;
+}
+.btn-booksy:hover::after {
+  transform: translateX(100%);
+}
+.btn-booksy .btn-arrow {
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+}
+.btn-booksy:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+/* ─── Fluid typography ─── */
+.text-fluid-hero { font-size: clamp(2.25rem, 8.5vw, 4.5rem); }
+.text-fluid-h2   { font-size: clamp(1.75rem, 5.5vw, 3.25rem); }
+.text-fluid-h2-xl { font-size: clamp(2rem, 7vw, 3.75rem); }
+
+/* ─── Section header spacing ─── */
+.section-header { margin-bottom: 2rem; }
+@media (min-width: 768px) {
+  .section-header { margin-bottom: 3.5rem; }
+}
+
+/* ─── Mobile-first card scroll containers ─── */
+.service-grid,
+.testimonials-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 1rem;
+  scrollbar-width: none;
+  padding-bottom: 0.75rem;
+}
+.service-grid::-webkit-scrollbar,
+.testimonials-grid::-webkit-scrollbar { display: none; }
+
+.service-grid > *,
+.testimonials-grid > * {
+  scroll-snap-align: start;
+  flex: 0 0 82vw;
+  max-width: 340px;
+}
+
+/* Pricing: vertical stack on mobile, 3-col grid on md+ */
+.pricing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+  .service-grid > *,
+  .pricing-grid > *,
+  .testimonials-grid > * {
+    flex: unset;
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .service-grid    { grid-template-columns: repeat(3, 1fr); justify-content: center; }
+  .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+  .pricing-grid    { gap: 2rem; }
+}
+
+/* ─── Hide decorative blobs on mobile ─── */
+@media (max-width: 639px) {
+  .blob { display: none; }
+}
+
+/* ─── Page entry animation ─── */
+@keyframes main-entry {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#main-content {
+  animation: main-entry 0.6s cubic-bezier(.22,1,.36,1) both;
+  will-change: transform;
+}
+
+/* ─── Section H2 light-bleed hover glow ─── */
+section h2 {
+  transition: filter 0.45s ease;
+  cursor: default;
+}
+section h2:hover {
+  filter:
+    drop-shadow(0 0 12px rgba(219,39,119,0.55))
+    drop-shadow(0 0 28px rgba(139,92,246,0.35));
+}
+
+/* ─── Instagram CTA button ─── */
+.btn-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+  color: white;
+  padding: 0.9rem 2.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1), box-shadow 0.3s ease;
+  box-shadow: 0 4px 24px rgba(131,58,180,0.35);
+  white-space: nowrap;
+}
+.btn-instagram:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 40px rgba(131,58,180,0.55);
+}
+.btn-instagram:focus-visible {
+  outline: 3px solid #fd1d1d;
+  outline-offset: 3px;
+}

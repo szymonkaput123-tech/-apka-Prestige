@@ -1,0 +1,152 @@
+---
+const services = [
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8-9h1M2 12H3m15.364-7.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 000 10A5 5 0 0012 7z"/></svg>`,
+    title: 'Strzyżenie & Kąpiel',
+    description: 'Kompleksowe strzyżenie dopasowane do rasy i charakteru Twojego pupila. Profesjonalna kąpiel z pielęgnacyjnymi szamponami.',
+    features: ['Strzyżenie nożyczkami i maszynką', 'Kąpiel z odżywką', 'Suszenie i modelowanie', 'Czyszczenie uszu'],
+    color: '#db2777',
+    bg: 'rgba(219,39,119,0.07)',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>`,
+    title: 'Stylizacja & Trymowanie',
+    description: 'Profesjonalna stylizacja zgodna ze standardami rasy lub według Twoich życzeń. Ekspertowe trymowanie sierści.',
+    features: ['Stylizacja rasowa', 'Trymowanie ręczne', 'Strzyżenie kreatywne', 'Modelowanie sierści'],
+    color: '#8b5cf6',
+    bg: 'rgba(139,92,246,0.07)',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+    title: 'Rezerwacja Online',
+    description: 'Umów wizytę przez internet w dowolnym czasie. Wybierz termin, usługę i przygotuj pupila na wyjątkowe SPA.',
+    features: ['Wybór terminu 24/7', 'Potwierdzenie SMS', 'Przypomnienie o wizycie', 'Łatwa zmiana terminu'],
+    color: '#db2777',
+    bg: 'rgba(219,39,119,0.07)',
+  },
+];
+---
+
+<section id="uslugi" class="section-padding relative overflow-hidden" aria-labelledby="services-heading">
+
+  <!-- Subtle bg blob -->
+  <div class="blob absolute" style="width:600px;height:600px;top:-100px;right:-150px;background:rgba(139,92,246,0.08);animation-duration:18s" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+
+    <!-- Section header -->
+    <div class="text-center section-header">
+      <div
+        class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-4"
+        style="background:rgba(219,39,119,0.09);color:#9d174d;border:1px solid rgba(219,39,119,0.2)"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+        </svg>
+        Nasze usługi
+      </div>
+      <h2 class="reveal font-display text-fluid-h2 font-bold mb-4 delay-100" style="color:#1f1235" id="services-heading">
+        Pełna opieka<br/>
+        <span class="gradient-text">dla Twojego pupila</span>
+      </h2>
+      <p class="reveal text-lg max-w-xl mx-auto delay-200" style="color:#6b4c6b">
+        Oferujemy szeroki zakres usług pielęgnacyjnych, dopasowanych do każdej rasy i potrzeb Twojego zwierzęcia.
+      </p>
+    </div>
+
+    <!-- Services grid -->
+    <div class="service-grid">
+      {services.map((service, i) => (
+        <div
+          class={`reveal glass-card rounded-2xl p-6 flex flex-col gap-4 relative overflow-hidden delay-${(i + 1) * 100}`}
+          role="article"
+          aria-label={`Usługa: ${service.title}`}
+        >
+          {service.featured && (
+            <div
+              class="absolute top-3 right-3 text-xs font-semibold px-2.5 py-1 rounded-full"
+              style="background:rgba(245,158,11,0.15);color:#92400e"
+              aria-label="Popularna usługa"
+            >
+              Popularne
+            </div>
+          )}
+
+          <!-- Icon -->
+          <div
+            class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
+            style={`background:${service.bg};color:${service.color}`}
+          >
+            <Fragment set:html={service.icon} />
+          </div>
+
+          <!-- Title & description -->
+          <div>
+            <h3 class="font-display font-bold text-xl mb-2" style="color:#1f1235">{service.title}</h3>
+            <p class="text-sm leading-relaxed" style="color:#6b4c6b">{service.description}</p>
+          </div>
+
+          <!-- Features list -->
+          <ul class="flex flex-col gap-2 mt-auto" role="list">
+            {service.features.map(f => (
+              <li class="flex items-center gap-2 text-sm" style="color:#4b3454">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={service.color} stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Credentials strip -->
+    <div class="reveal mt-12 delay-400 glass-card rounded-2xl overflow-hidden">
+      <div class="grid md:grid-cols-2">
+        <div class="relative overflow-hidden" style="min-height:220px">
+          <img
+            src="/images/anna-z-dyplomem.jpeg"
+            alt="Anna – certyfikowana groomerka Łapka Prestige Dębica z dyplomem ukończenia profesjonalnego kursu groomerskiego"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+            style="min-height:220px"
+          />
+          <div class="absolute inset-0" style="background:linear-gradient(to right, transparent 60%, rgba(253,242,248,0.85) 100%)" aria-hidden="true"></div>
+        </div>
+        <div class="flex flex-col justify-center gap-4 p-6 lg:p-8">
+          <div>
+            <div class="font-display font-bold text-xl mb-1" style="color:#1f1235">Jestem certyfikowaną groomerką</div>
+            <div class="text-sm" style="color:#9d174d">Dyplom profesjonalnego kursu groomerskiego</div>
+          </div>
+          <p class="text-sm leading-relaxed" style="color:#6b4c6b">
+            Jestem pasjonatką i certyfikowaną specjalistką. Każdy zabieg wykonuję z troską i pełnym zaangażowaniem, dbając o komfort i bezpieczeństwo Twojego pupila.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {['Certyfikowany kurs', 'Dębica'].map(tag => (
+              <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:rgba(219,39,119,0.09);color:#9d174d;border:1px solid rgba(219,39,119,0.2)">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="text-center mt-12 reveal delay-500">
+      <a
+        href="https://booksy.com/pl-pl/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary text-base px-8 py-4"
+        aria-label="Zarezerwuj wizytę przez Booksy"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        Zarezerwuj wizytę teraz
+      </a>
+    </div>
+  </div>
+</section>

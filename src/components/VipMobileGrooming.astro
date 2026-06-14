@@ -1,0 +1,193 @@
+---
+---
+
+<section id="wizyty-domowe" class="section-padding relative overflow-hidden" aria-labelledby="vip-heading">
+
+  <!-- Ambient blobs -->
+  <div class="blob absolute" style="width:520px;height:520px;bottom:-120px;left:-150px;background:rgba(139,92,246,0.09);animation-duration:20s;animation-delay:-5s" aria-hidden="true"></div>
+  <div class="blob absolute" style="width:300px;height:300px;top:-60px;right:-80px;background:rgba(219,39,119,0.07);animation-duration:16s;animation-delay:-2s" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+
+    <!-- Section header -->
+    <div class="text-center section-header">
+      <div
+        class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-4"
+        style="background:rgba(139,92,246,0.09);color:#5b21b6;border:1px solid rgba(139,92,246,0.22)"
+      >
+        <!-- Crown icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l3-8 4 5 3-7 4 6 4-8v12H3z"/>
+        </svg>
+        Ekskluzywna usługa
+      </div>
+      <h2 class="reveal font-display text-fluid-h2 font-bold mb-4 delay-100" style="color:#1f1235" id="vip-heading">
+        Wizyty Domowe<br/>
+        <span class="gradient-text">VIP</span>
+      </h2>
+    </div>
+
+    <!-- Main content block: text left + video right -->
+    <div class="vip-layout reveal delay-200">
+
+      <!-- Text panel -->
+      <div class="vip-text glass-card rounded-2xl p-8 lg:p-10 flex flex-col gap-6 relative overflow-hidden">
+        <!-- Subtle gradient accent strip at top -->
+        <div
+          class="absolute top-0 left-0 right-0 h-1 rounded-t-2xl"
+          style="background:linear-gradient(90deg,#8b5cf6,#db2777,#8b5cf6);background-size:200% auto;animation:shimmer 4s linear infinite"
+          aria-hidden="true"
+        ></div>
+
+        <!-- VIP badge -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+            style="background:rgba(139,92,246,0.1);color:#8b5cf6"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-xl" style="color:#1f1235">Dla najbardziej wymagających</div>
+            <div class="text-sm font-medium" style="color:#7c3aed">Pełna pielęgnacja z dojazdem</div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <p class="text-base leading-relaxed" style="color:#4b3454">
+          Dla najbardziej wymagających klientów oferuję pełną pielęgnację z dojazdem. Przywożę ze sobą cały profesjonalny sprzęt oraz kosmetyki premium. Wymagam jedynie dostępu do łazienki, aby wykąpać pupila.
+        </p>
+
+        <!-- Perks list -->
+        <ul class="flex flex-col gap-3" role="list">
+          {[
+            'Profesjonalny sprzęt dostarczony pod Twoje drzwi',
+            'Kosmetyki premium klasy salonowej',
+            'Komfort Twojego pupila we własnym domu',
+            'Wymagany jedynie dostęp do łazienki',
+          ].map(item => (
+            <li class="flex items-start gap-3 text-sm" style="color:#4b3454">
+              <svg class="flex-shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <!-- CTA -->
+        <div class="mt-2">
+          <a
+            href="https://booksy.com/pl-pl/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-sm px-7 py-3.5"
+            style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"
+            aria-label="Zapytaj o wizytę domową VIP"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Zapytaj o wizytę domową
+          </a>
+        </div>
+      </div>
+
+      <!-- Video panel -->
+      <div class="vip-video flex items-center justify-center">
+        <div class="vip-video-wrap relative">
+          <!-- Glow halo behind the video -->
+          <div
+            class="absolute inset-0 rounded-2xl pointer-events-none"
+            style="background:linear-gradient(135deg,rgba(139,92,246,0.35),rgba(219,39,119,0.25));filter:blur(28px);transform:scale(1.08)"
+            aria-hidden="true"
+          ></div>
+          <!-- Placeholder shown while video hasn't started playing yet -->
+          <div
+            id="vip-video-placeholder"
+            class="rounded-2xl w-full"
+            style="aspect-ratio:9/16;background:linear-gradient(145deg,#1e1035 0%,#2d1b4e 50%,#1a0f2e 100%);box-shadow:0 20px 60px rgba(139,92,246,0.3),0 8px 24px rgba(0,0,0,0.12)"
+            aria-hidden="true"
+          ></div>
+          <video
+            id="vip-video"
+            src="/videos/pNHUgqSO.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            class="absolute inset-0 rounded-2xl w-full h-full object-cover"
+            style="box-shadow:0 20px 60px rgba(139,92,246,0.3),0 8px 24px rgba(0,0,0,0.12);display:block;opacity:0;transition:opacity 0.5s ease"
+            aria-label="Film prezentujący wizytę domową VIP"
+          ></video>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .vip-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .vip-video-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 19rem;
+    margin: 0 auto;
+  }
+
+  #vip-video-placeholder {
+    transition: opacity 0.4s ease;
+  }
+
+  @media (min-width: 768px) {
+    .vip-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+    }
+    .vip-video-wrap {
+      max-width: 16rem;
+      margin: 0 auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .vip-layout {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+    .vip-video-wrap {
+      max-width: 18rem;
+    }
+  }
+</style>
+
+<script>
+  const video = document.getElementById('vip-video') as HTMLVideoElement | null;
+  const placeholder = document.getElementById('vip-video-placeholder') as HTMLElement | null;
+
+  if (video) {
+    // Show video only once it is actually rendering frames (not black)
+    const showVideo = () => {
+      video.style.opacity = '1';
+      if (placeholder) placeholder.style.opacity = '0';
+    };
+
+    // 'playing' fires when the first real frame hits the screen — black is gone
+    video.addEventListener('playing', showVideo, { once: true });
+
+    // Fallback: if already playing (e.g. cached + refresh at video position)
+    if (!video.paused && video.readyState >= 3) showVideo();
+  }
+</script>
